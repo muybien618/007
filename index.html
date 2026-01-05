@@ -124,24 +124,16 @@
 
     // 提交选择
     function submitChoice(choice) {
-      fetch("https://script.google.com/macros/s/AKfycbztip7mKGhIO8i-fUWMa3sYNPL1RkANPU0-f7ej-_ARJYA12vvujhO4ZGUlcFCCE0ts/exec", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          choice: choice,
-          time: new Date().toISOString()
-        })
-      })
-      .then(res => res.text())
-      .then(res => {
-        console.log("返回：", res);
-        document.getElementById("thanksText").classList.remove("hidden");
-      })
-      .catch(err => {
-        console.error("提交失败:", err);
-        document.getElementById("thanksText").classList.remove("hidden");
-      });
-    }
+  const data = new URLSearchParams({
+    time: Date.now().toString(),
+    choice
+  })
+
+  navigator.sendBeacon(
+    'https://script.google.com/macros/s/AKfycbzd0tUsL3xsdaqzoaxfTM18zWSG5LBo879YiD1ol3R07rBCoWtysxzRdGSynLH7uwH-/exec',
+    data
+  )
+}
 
     // 粒子背景
     tsParticles.load("tsparticles", {
