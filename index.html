@@ -123,7 +123,20 @@
     });
 
     // 提交选择
-    function submitChoice(choice) {
+    function submitChoice(choice) { 
+      // ① 立即显示感谢文案（100% 会显示）
+  const thanksText = document.getElementById("thanksText");
+  thanksText.textContent =
+    choice === "yes"
+      ? "你的回复已被记录✨"
+      : "你的回复已被记录";
+  thanksText.classList.remove("hidden");
+
+  // ② 防止重复提交（可选但强烈推荐）
+  document.querySelectorAll("button").forEach(btn => {
+    btn.disabled = true;
+    btn.classList.add("opacity-60", "cursor-not-allowed");
+  });
   const data = new URLSearchParams({
     time: Date.now().toString(),
     choice
